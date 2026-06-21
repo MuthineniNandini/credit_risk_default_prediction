@@ -1,0 +1,105 @@
+{
+  "created_for": "Innovexa Catalyst Machine Learning - Hard Task: Credit Risk Default Prediction",
+  "prediction_date": "2025-12-31",
+  "train_applicants": 8000,
+  "test_applicants": 2000,
+  "default_rate_train": 0.1283,
+  "files": {
+    "application.csv": {
+      "rows": 10000,
+      "columns": [
+        "id",
+        "application_date",
+        "age",
+        "gender",
+        "education",
+        "employment_type",
+        "years_employed",
+        "marital_status",
+        "residence_type",
+        "state",
+        "annual_income",
+        "loan_amount",
+        "loan_term",
+        "interest_rate",
+        "purpose",
+        "home_to_income_ratio",
+        "prediction_date"
+      ]
+    },
+    "bureau.csv": {
+      "rows": 10000,
+      "columns": [
+        "id",
+        "bureau_score",
+        "num_of_accounts",
+        "num_of_open_accounts",
+        "total_debt",
+        "delinquent_accounts",
+        "credit_history_months",
+        "recent_inquiries_6m",
+        "public_records",
+        "last_bureau_update"
+      ]
+    },
+    "previous_loans.csv": {
+      "rows": 27091,
+      "columns": [
+        "id",
+        "previous_loan_id",
+        "loan_start_date",
+        "loan_end_date",
+        "total_loan_amount",
+        "total_repaid_amount",
+        "num_defaults",
+        "avg_dpd",
+        "previous_loan_status"
+      ]
+    },
+    "payments.csv": {
+      "rows": 149834,
+      "columns": [
+        "id",
+        "payment_date",
+        "months_on_book",
+        "status",
+        "dpd",
+        "payment_amount"
+      ]
+    },
+    "credit_card.csv": {
+      "rows": 22352,
+      "columns": [
+        "id",
+        "card_id",
+        "num_cards",
+        "credit_limit",
+        "utilization_ratio",
+        "max_utilization_ratio",
+        "late_payments",
+        "current_balance",
+        "card_open_date"
+      ]
+    },
+    "train_labels.csv": {
+      "rows": 8000,
+      "columns": [
+        "id",
+        "default_12m"
+      ]
+    },
+    "test.csv": {
+      "rows": 2000,
+      "columns": [
+        "id"
+      ]
+    }
+  },
+  "notes": [
+    "default_12m appears only in train_labels.csv.",
+    "test.csv contains only applicant ids and no target.",
+    "Feature tables include dates before or on the prediction date to support leakage-safe feature engineering.",
+    "A small amount of missingness is intentionally included in non-key fields for EDA/cleaning practice.",
+    "Labels are generated from latent credit risk, making the target imbalanced but learnable."
+  ]
+}
